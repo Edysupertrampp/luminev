@@ -1,0 +1,86 @@
+[
+  {
+    "id": "obsidian-liquid",
+    "name": "Obsidian Liquid Glass",
+    "file": "obsidian-liquid.css",
+    "bestFor": ["ia", "tech", "saas", "automacao", "software", "futuro"],
+    "vibe": "Escuro profundo com vidro translúcido, ouro e azul.",
+    "defaults": {
+      "primary": "#E0B462",
+      "bg": "#050607",
+      "text": "#F8FAFC",
+      "fontDisplay": "Outfit",
+      "fontBody": "Inter"
+    }
+  },
+  {
+    "id": "swiss-editorial",
+    "name": "Swiss Editorial Terracotta",
+    "file": "swiss-editorial.css",
+    "bestFor": ["educacao", "curso", "artigo", "pesquisa", "consultoria", "b2b"],
+    "vibe": "Claro editorial limpo, terracota e tipografia de revista.",
+    "defaults": {
+      "primary": "#C4502F",
+      "bg": "#F5F5F3",
+      "text": "#0B0B0C",
+      "fontDisplay": "DM Sans",
+      "fontBody": "Inter"
+    }
+  },
+  {
+    "id": "warm-signature",
+    "name": "Warm Signature Drop-Frame",
+    "file": "warm-signature.css",
+    "bestFor": ["criador", "mentoria", "imobiliario", "marca pessoal", "corretor"],
+    "vibe": "Carvão quente, laranja vibrante e cantos assimétricos com sombra sólida.",
+    "defaults": {
+      "primary": "#E0602E",
+      "bg": "#0A0908",
+      "text": "#FAF2E9",
+      "fontDisplay": "Inter Display",
+      "fontBody": "Inter"
+    }
+  },
+  {
+    "id": "daylight-action",
+    "name": "Daylight Coral & Action",
+    "file": "daylight-action.css",
+    "bestFor": ["vendas", "oferta", "produto", "ecommerce", "anuncio", "conversao"],
+    "vibe": "Claro energético com bordas finas, coral e ritmo de mola.",
+    "defaults": {
+      "primary": "#D93D28",
+      "bg": "#ECEBE8",
+      "text": "#1B1A18",
+      "fontDisplay": "Outfit",
+      "fontBody": "Inter"
+    }
+  },
+  {
+    "id": "clean-corporate",
+    "name": "Clean Corporate",
+    "file": "clean-corporate.css",
+    "bestFor": ["corporativo", "financeiro", "relatorio", "kpi", "institucional"],
+    "vibe": "Azul-marinho executivo com alto contraste e leitura objetiva.",
+    "defaults": {
+      "primary": "#38BDF8",
+      "bg": "#0F172A",
+      "text": "#F8FAFC",
+      "fontDisplay": "Inter",
+      "fontBody": "Inter"
+    }
+  },
+  {
+    "id": "stage-pure",
+    "name": "Stage Pure (Overlays & B-Roll)",
+    "file": "stage-pure.css",
+    "bestFor": ["video pronto", "reels", "shorts", "overlay", "apresentador", "broll"],
+    "vibe": "Fundo neutro de alto contraste ideal para entrar sobre vídeos gravados.",
+    "defaults": {
+      "primary": "#F59E0B",
+      "bg": "#000000",
+      "text": "#FFFFFF",
+      "fontDisplay": "Outfit",
+      "fontBody": "Inter"
+    }
+  }
+]

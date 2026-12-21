@@ -1,0 +1,25 @@
+{
+  "name": "luminev",
+  "version": "1.0.0",
+  "description": "Kit universal multi-modelo para criacao de motion graphics e animacoes sincronizadas em videos prontos sobre HyperFrames.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "bin": {
+    "luminev": "./bin/luminev.mjs",
+    "lnv": "./bin/luminev.mjs"
+  },
+  "scripts": {
+    "doctor": "node ./bin/luminev.mjs doctor",
+    "list": "node ./bin/luminev.mjs list"
+  },
+  "keywords": [
+    "video",
+    "motion",
+    "hyperframes",
+    "overlays",
+    "agents",
+    "multi-model"
+  ]
+}

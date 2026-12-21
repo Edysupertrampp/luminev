@@ -1,0 +1,248 @@
+{
+  "motion": [
+    {
+      "id": "hero-hook",
+      "name": "Hero Hook (Abertura 0-4s)",
+      "category": "motion",
+      "file": "motion/hero-hook.html",
+      "defaultDuration": 4.5,
+      "vars": {
+        "KICKER": "VISAO GERAL",
+        "TITLE": "Seu titulo de impacto entra aqui.",
+        "SUBTITLE": "Promessa clara em uma frase objetiva."
+      }
+    },
+    {
+      "id": "comparison",
+      "name": "Comparacao Antes vs Depois",
+      "category": "motion",
+      "file": "motion/comparison.html",
+      "defaultDuration": 6,
+      "vars": {
+        "KICKER": "COMPARATIVO",
+        "LEFT_LABEL": "ANTES (MANUAL)",
+        "LEFT_TEXT": "Horas perdidas sem padrao.",
+        "RIGHT_LABEL": "DEPOIS (SISTEMA)",
+        "RIGHT_TEXT": "Fluxo automatico e previsivel."
+      }
+    },
+    {
+      "id": "process-serpentine",
+      "name": "Fluxo de Etapas (Serpentina SVG)",
+      "category": "motion",
+      "file": "motion/process-serpentine.html",
+      "defaultDuration": 6.5,
+      "vars": {
+        "KICKER": "COMO FUNCIONA",
+        "STEP_1": "1. Captura",
+        "STEP_2": "2. Processa",
+        "STEP_3": "3. Entrega"
+      }
+    },
+    {
+      "id": "maturity-ladder",
+      "name": "Escada de Niveis (1 -> 2 -> 3)",
+      "category": "motion",
+      "file": "motion/maturity-ladder.html",
+      "defaultDuration": 6,
+      "vars": {
+        "KICKER": "EVOLUCAO",
+        "LVL_1": "Nivel 1 · Base",
+        "LVL_2": "Nivel 2 · Escala",
+        "LVL_3": "Nivel 3 · Dominio"
+      }
+    },
+    {
+      "id": "orbital-hub",
+      "name": "Hub Central & Conexoes",
+      "category": "motion",
+      "file": "motion/orbital-hub.html",
+      "defaultDuration": 6,
+      "vars": {
+        "KICKER": "ECOSSISTEMA",
+        "CORE_LABEL": "NUCLEO",
+        "NODE_A": "Canal A",
+        "NODE_B": "Canal B",
+        "NODE_C": "Canal C"
+      }
+    },
+    {
+      "id": "kpi-metrics",
+      "name": "Metricas & KPIs de Impacto",
+      "category": "motion",
+      "file": "motion/kpi-metrics.html",
+      "defaultDuration": 5.5,
+      "vars": {
+        "KICKER": "RESULTADOS",
+        "KPI_VALUE": "3.4x",
+        "KPI_LABEL": "Mais velocidade de producao",
+        "KPI_NOTE": "Medido em projetos reais."
+      }
+    },
+    {
+      "id": "chart-stage",
+      "name": "Grafico de Barras Animado",
+      "category": "motion",
+      "file": "motion/chart-stage.html",
+      "defaultDuration": 6,
+      "vars": {
+        "KICKER": "DADOS REAIS",
+        "TITLE": "Crescimento por trimestre",
+        "BAR_1": "Q1 · 35%",
+        "BAR_2": "Q2 · 62%",
+        "BAR_3": "Q3 · 94%"
+      }
+    },
+    {
+      "id": "timeline",
+      "name": "Linha do Tempo Cronologica",
+      "category": "motion",
+      "file": "motion/timeline.html",
+      "defaultDuration": 6,
+      "vars": {
+        "KICKER": "LINHA DO TEMPO",
+        "T1": "Dia 01 · Diagnostico",
+        "T2": "Dia 07 · Estrutura",
+        "T3": "Dia 15 · Producao"
+      }
+    },
+    {
+      "id": "bento-grid",
+      "name": "Bento Grid Modular (4 Pilares)",
+      "category": "motion",
+      "file": "motion/bento-grid.html",
+      "defaultDuration": 6,
+      "vars": {
+        "KICKER": "PILARES",
+        "B1": "Velocidade",
+        "B2": "Consistencia",
+        "B3": "Baixo Custo",
+        "B4": "Escala"
+      }
+    },
+    {
+      "id": "terminal-typing",
+      "name": "Terminal / Prompt em Zoom",
+      "category": "motion",
+      "file": "motion/terminal-typing.html",
+      "defaultDuration": 5.5,
+      "vars": {
+        "KICKER": "COMANDO EM ACAO",
+        "CMD_TEXT": "$ lnv init meu-video --ratio 9:16"
+      }
+    },
+    {
+      "id": "chat-thread",
+      "name": "Thread de Conversa / WhatsApp IA",
+      "category": "motion",
+      "file": "motion/chat-thread.html",
+      "defaultDuration": 6,
+      "vars": {
+        "KICKER": "ATENDIMENTO",
+        "MSG_1": "Ola! O apartamento ainda esta disponivel?",
+        "MSG_2": "Sim! Enviei a ficha e horarios de visita agora."
+      }
+    },
+    {
+      "id": "cta-endcard",
+      "name": "Encerramento & Chamada (CTA)",
+      "category": "motion",
+      "file": "motion/cta-endcard.html",
+      "defaultDuration": 4.5,
+      "vars": {
+        "KICKER": "PROXIMO PASSO",
+        "TITLE": "Comente QUERO ou acesse o link.",
+        "SUBTITLE": "Comece hoje com o pacote completo."
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "id": "lower-third-id",
+      "name": "Tarja Inferior (Lower-Third ID)",
+      "category": "overlays",
+      "file": "overlays/lower-third-id.html",
+      "defaultDuration": 4,
+      "vars": {
+        "NAME": "Nome do Apresentador",
+        "ROLE": "Especialista / Contexto do Video"
+      }
+    },
+    {
+      "id": "side-topic-cards",
+      "name": "Cards Laterais Face-Safe",
+      "category": "overlays",
+      "file": "overlays/side-topic-cards.html",
+      "defaultDuration": 5,
+      "vars": {
+        "TOPIC_1": "Ponto 1 citado na fala",
+        "TOPIC_2": "Ponto 2 citado na fala"
+      }
+    },
+    {
+      "id": "stat-pop-callout",
+      "name": "Destaque Numerico (Pop Callout)",
+      "category": "overlays",
+      "file": "overlays/stat-pop-callout.html",
+      "defaultDuration": 3.5,
+      "vars": {
+        "STAT": "+42%",
+        "LABEL": "economia de tempo"
+      }
+    },
+    {
+      "id": "broll-cutaway",
+      "name": "Corte B-Roll Motion (Sobre Fala Continua)",
+      "category": "overlays",
+      "file": "overlays/broll-cutaway.html",
+      "defaultDuration": 4,
+      "vars": {
+        "KICKER": "NA PRATICA",
+        "TITLE": "Explicacao visual enquanto o audio continua."
+      }
+    },
+    {
+      "id": "split-presenter",
+      "name": "Split 9:16 (Motion Topo + Video Base)",
+      "category": "overlays",
+      "file": "overlays/split-presenter.html",
+      "defaultDuration": 5,
+      "vars": {
+        "KICKER": "ANALISE",
+        "TITLE": "Resumo visual acima do apresentador."
+      }
+    },
+    {
+      "id": "thirds-presenter",
+      "name": "Regra dos Tercos (2/3 Motion + 1/3 Video)",
+      "category": "overlays",
+      "file": "overlays/thirds-presenter.html",
+      "defaultDuration": 5,
+      "vars": {
+        "KICKER": "PASSO CHAVE",
+        "TITLE": "Painel lateral deixando 1/3 livre para camera."
+      }
+    },
+    {
+      "id": "floating-proof-frame",
+      "name": "Moldura Flutuante de Prova / Print",
+      "category": "overlays",
+      "file": "overlays/floating-proof-frame.html",
+      "defaultDuration": 4.5,
+      "vars": {
+        "CAPTION": "Print ou prova real exibida durante a fala",
+        "IMAGE_SRC": "assets/proof.png"
+      }
+    },
+    {
+      "id": "synced-caption-bar",
+      "name": "Legenda Dinamica Sincronizada",
+      "category": "overlays",
+      "file": "overlays/synced-caption-bar.html",
+      "defaultDuration": 3.5,
+      "vars": {
+        "CAPTION_TEXT": "Legenda sincronizada palavra por palavra."
+      }
+    }
+  ]
+}

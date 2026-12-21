@@ -1,0 +1,83 @@
+/* Lumina Neveu — Base 4D Design Tokens & Responsive Axis Rules */
+:root {
+  --lnv-bg: #050607;
+  --lnv-surface: rgba(255, 255, 255, 0.06);
+  --lnv-surface-solid: #111419;
+  --lnv-border: rgba(255, 255, 255, 0.14);
+  --lnv-text: #F5F7FA;
+  --lnv-text-muted: #C2CAD6;
+  --lnv-primary: #D4A857;
+  --lnv-primary-contrast: #08090B;
+  --lnv-accent: #60A5FA;
+  --lnv-success: #4ADE80;
+
+  --lnv-font-display: "Outfit", "Inter", system-ui, sans-serif;
+  --lnv-font-body: "Inter", system-ui, sans-serif;
+  --lnv-font-mono: "JetBrains Mono", monospace;
+
+  --lnv-radius-card: 24px;
+  --lnv-radius-pill: 999px;
+  --lnv-shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --lnv-backdrop: blur(18px);
+
+  --lnv-ease-enter: power3.out;
+  --lnv-ease-pop: back.out(1.4);
+  --lnv-ease-exit: power2.in;
+
+  --lnv-safe-x: 9%;
+  --lnv-safe-y: 8%;
+}
+
+.lnv-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--lnv-bg);
+  color: var(--lnv-text);
+  font-family: var(--lnv-font-body);
+}
+
+.lnv-card {
+  background: var(--lnv-surface);
+  border: 1px solid var(--lnv-border);
+  border-radius: var(--lnv-radius-card);
+  box-shadow: var(--lnv-shadow-card);
+  backdrop-filter: var(--lnv-backdrop);
+}
+
+.lnv-title {
+  font-family: var(--lnv-font-display);
+  color: var(--lnv-text);
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+}
+
+.lnv-kicker {
+  font-family: var(--lnv-font-mono);
+  color: var(--lnv-primary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lnv-axis-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 28px;
+}
+
+[data-aspect="9:16"] .lnv-axis-grid,
+[data-aspect="4:5"] .lnv-axis-grid {
+  flex-direction: column;
+  gap: 20px;
+}
+
+[data-layout-thirds="right"] .lnv-thirds-stage {
+  width: 66.6667%;
+  left: 0;
+}
+
+[data-layout-thirds="left"] .lnv-thirds-stage {
+  width: 66.6667%;
+  left: 33.3333%;
+}

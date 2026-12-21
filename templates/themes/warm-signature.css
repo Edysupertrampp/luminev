@@ -1,0 +1,23 @@
+/* Tema: warm-signature — Criadores, Marca Pessoal e Mentoria */
+:root {
+  --lnv-bg: #0A0908;
+  --lnv-surface: #171412;
+  --lnv-surface-solid: #171412;
+  --lnv-border: #E0602E;
+  --lnv-text: #FAF2E9;
+  --lnv-text-muted: #D6C7B8;
+  --lnv-primary: #E0602E;
+  --lnv-primary-contrast: #0A0908;
+  --lnv-accent: #F4C86A;
+  --lnv-success: #6EE7B7;
+
+  --lnv-font-display: "Inter Display", "Outfit", sans-serif;
+  --lnv-font-body: "Inter", system-ui, sans-serif;
+  --lnv-font-mono: "JetBrains Mono", monospace;
+
+  --lnv-radius-card: 28px 28px 28px 8px;
+  --lnv-shadow-card: 7px 7px 0 #E0602E;
+  --lnv-backdrop: none;
+  --lnv-ease-enter: power3.out;
+  --lnv-ease-pop: back.out(1.4);
+}

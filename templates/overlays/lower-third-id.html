@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--lnv-font-body, "Inter", sans-serif);
+      color: var(--lnv-text, #F8FAFC);
+      overflow: hidden;
+    }
+    .lnv-box {
+      position: absolute;
+      inset: 0;
+      padding: 11% 11% 11% 11%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+    .lnv-kicker {
+      font-family: var(--lnv-font-mono, monospace);
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lnv-primary, #E0B462);
+      font-weight: 600;
+    }
+    .lnv-h1 {
+      font-family: var(--lnv-font-display, "Outfit", sans-serif);
+      font-size: 68px;
+      line-height: 1.06;
+      font-weight: 800;
+      color: var(--lnv-text, #F8FAFC);
+    }
+    .lnv-sub {
+      font-size: 32px;
+      line-height: 1.35;
+      color: var(--lnv-text-muted, #CBD5E1);
+      max-width: 92%;
+    }
+    .lnv-card-item {
+      background: var(--lnv-surface, rgba(255,255,255,0.06));
+      border: 1px solid var(--lnv-border, rgba(255,255,255,0.16));
+      border-radius: var(--lnv-radius-card, 20px);
+      padding: 26px 28px;
+    }
+    [data-aspect="9:16"] .lnv-h1 { font-size: 62px; }
+    [data-aspect="16:9"] .lnv-h1 { font-size: 64px; }
+    [data-aspect="9:16"] .lnv-axis,
+    [data-aspect="4:5"] .lnv-axis {
+      flex-direction: column !important;
+    }
+    .lt-wrap { position:absolute; left:8%; bottom:11%; padding:18px 26px; border-left:5px solid var(--lnv-primary, #F59E0B); background:var(--lnv-surface, rgba(12,14,18,0.86)); border-radius:14px; }
+    .lt-name { font-family:var(--lnv-font-display, "Outfit", sans-serif); font-size:34px; font-weight:800; color:var(--lnv-text, #FFFFFF); }
+    .lt-role { font-size:22px; color:var(--lnv-text-muted, #E2E8F0); margin-top:4px; }
+  </style>
+
+  <div id="root" data-composition-id="{{COMP_ID}}" data-width="{{WIDTH}}" data-height="{{HEIGHT}}" data-aspect="{{ASPECT}}">
+    <div id="{{COMP_ID}}-clip" class="clip" data-start="0" data-duration="{{DURATION}}" style="position:absolute;inset:0;">
+      <div id="lt-card" class="lt-wrap">
+        <div class="lt-name">{{NAME}}</div>
+        <div class="lt-role">{{ROLE}}</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const dur = Number("{{DURATION}}") || 5;
+    tl.fromTo("#lt-card", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0);
+    tl.to("#lt-card", { opacity: 0, x: -20, duration: 0.35, ease: "power2.in" }, Math.max(0.6, dur - 0.4));
+    window.__timelines = window.__timelines || {};
+    window.__timelines["{{COMP_ID}}"] = tl;
+  </script>
+</template>

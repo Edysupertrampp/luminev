@@ -1,0 +1,23 @@
+/* Tema: stage-pure — Palco limpo para B-roll, storytelling e overlays puros */
+:root {
+  --lnv-bg: #000000;
+  --lnv-surface: rgba(12, 14, 18, 0.78);
+  --lnv-surface-solid: #0C0E12;
+  --lnv-border: rgba(255, 255, 255, 0.18);
+  --lnv-text: #FFFFFF;
+  --lnv-text-muted: #E2E8F0;
+  --lnv-primary: #F59E0B;
+  --lnv-primary-contrast: #09090B;
+  --lnv-accent: #38BDF8;
+  --lnv-success: #4ADE80;
+
+  --lnv-font-display: "Outfit", "Inter", sans-serif;
+  --lnv-font-body: "Inter", sans-serif;
+  --lnv-font-mono: "JetBrains Mono", monospace;
+
+  --lnv-radius-card: 18px;
+  --lnv-shadow-card: 0 18px 44px rgba(0, 0, 0, 0.65);
+  --lnv-backdrop: blur(14px);
+  --lnv-ease-enter: power3.out;
+  --lnv-ease-pop: back.out(1.2);
+}

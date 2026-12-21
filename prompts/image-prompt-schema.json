@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lumina Neveu Universal Image Prompt",
+  "type": "object",
+  "required": ["subject", "scene", "camera", "lighting", "palette", "aspectRatio"],
+  "properties": {
+    "subject": {
+      "type": "string",
+      "description": "Objeto, produto ou ambiente principal com detalhes fisicos reais."
+    },
+    "scene": {
+      "type": "string",
+      "description": "Contexto espacial, superficies e plano de fundo limpo para composicao."
+    },
+    "action": {
+      "type": "string",
+      "description": "Estado ou acao congelada compatível com a cena de video."
+    },
+    "composition": {
+      "type": "string",
+      "description": "Enquadramento (ex: regra dos tercos, espaco negativo superior/lateral para texto)."
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "shotType": { "type": "string" },
+        "lensMm": { "type": "string" },
+        "angle": { "type": "string" }
+      }
+    },
+    "lighting": {
+      "type": "string",
+      "description": "Direcao, temperatura e contraste de luz coerentes com o tema escolhido."
+    },
+    "palette": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Cores hexadecimais herdadas do tema ou do Brand Kit."
+    },
+    "aspectRatio": {
+      "type": "string",
+      "enum": ["16:9", "9:16", "4:5", "1:1"]
+    },
+    "avoid": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["texto ilegivel", "marcas d'agua", "anatomia distorcida"]
+    }
+  }
+}

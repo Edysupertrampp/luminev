@@ -1,0 +1,23 @@
+/* Tema: clean-corporate — Institucional, Financeiro e B2B Executivo */
+:root {
+  --lnv-bg: #0F172A;
+  --lnv-surface: #1E293B;
+  --lnv-surface-solid: #1E293B;
+  --lnv-border: rgba(148, 163, 184, 0.25);
+  --lnv-text: #F8FAFC;
+  --lnv-text-muted: #CBD5E1;
+  --lnv-primary: #38BDF8;
+  --lnv-primary-contrast: #082F49;
+  --lnv-accent: #818CF8;
+  --lnv-success: #34D399;
+
+  --lnv-font-display: "Inter", system-ui, sans-serif;
+  --lnv-font-body: "Inter", system-ui, sans-serif;
+  --lnv-font-mono: "JetBrains Mono", monospace;
+
+  --lnv-radius-card: 14px;
+  --lnv-shadow-card: 0 16px 40px rgba(2, 6, 23, 0.45);
+  --lnv-backdrop: none;
+  --lnv-ease-enter: power2.out;
+  --lnv-ease-pop: power3.out;
+}

@@ -1,0 +1,23 @@
+/* Tema: obsidian-liquid — Tech, IA, SaaS e High-Ticket */
+:root {
+  --lnv-bg: #050607;
+  --lnv-surface: rgba(255, 255, 255, 0.06);
+  --lnv-surface-solid: #101318;
+  --lnv-border: rgba(212, 168, 87, 0.34);
+  --lnv-text: #F8FAFC;
+  --lnv-text-muted: #CBD5E1;
+  --lnv-primary: #E0B462;
+  --lnv-primary-contrast: #060709;
+  --lnv-accent: #60A5FA;
+  --lnv-success: #6EE7B7;
+
+  --lnv-font-display: "Outfit", "Inter", system-ui, sans-serif;
+  --lnv-font-body: "Inter", system-ui, sans-serif;
+  --lnv-font-mono: "JetBrains Mono", monospace;
+
+  --lnv-radius-card: 24px;
+  --lnv-shadow-card: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --lnv-backdrop: blur(22px) saturate(1.4);
+  --lnv-ease-enter: power3.out;
+  --lnv-ease-pop: back.out(1.25);
+}
