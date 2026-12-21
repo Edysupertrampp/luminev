@@ -1,0 +1,76 @@
+Lumina Neveu Community License (LNC) — Version 1.0
+Copyright (c) 2026 Ednardo (Agência Livre / Lumina Neveu)
+
+AVISO: O Lumina Neveu é licenciado sob modelo Source Available com licença
+dupla. Ele NÃO é software Open Source segundo a definição da OSI.
+
+  - Produção e venda de vídeos finais: GRATUITA (LNC, abaixo).
+  - Uso pessoal, educacional e interno em empresas/agências: GRATUITO (LNC).
+  - Comercialização de produto, SaaS, API, plugin, revenda ou solução
+    white-label que integre o Lumina Neveu: EXIGE licença comercial paga
+    (Lumina Neveu Commercial License — veja LICENSE-COMMERCIAL.md).
+
+1. Objeto e Âmbito
+Esta licença disciplina os componentes próprios do Lumina Neveu identificados
+neste repositório, incluindo código-fonte, CLI, documentação, instruções,
+skills, temas e templates autorais. Componentes de terceiros mantêm suas
+licenças próprias (consulte THIRD_PARTY_LICENSES.md).
+
+2. Concessão Gratuita de Direitos
+O titular concede ao usuário, em caráter não exclusivo, sem cobrança de
+royalties e observadas estas condições, autorização para executar, estudar,
+copiar, modificar e distribuir os componentes abrangidos e para integrá-los a
+soluções efetivamente gratuitas, inclusive para fins profissionais e
+empresariais internos. A redistribuição dos componentes abrangidos ou de suas
+modificações deve preservar este aviso, o arquivo NOTICE e estas condições.
+
+3. Produção Audiovisual e Conteúdo Gerado
+É expressamente permitida, gratuitamente e sem pagamento de royalties, a
+produção, edição, renderização, publicação, distribuição, monetização, venda e
+licenciamento de vídeos e demais resultados audiovisuais gerados com o Lumina
+Neveu, inclusive para clientes. O titular não reivindica participação na
+receita desses vídeos nem exige exibição da marca Lumina Neveu no material
+final. O usuário permanece responsável por direitos de terceiros sobre imagens,
+fontes, música, voz, marcas e demais materiais utilizados.
+
+4. Integração Gratuita e Uso Interno
+É permitida a incorporação a ferramentas e projetos oferecidos de forma
+efetivamente gratuita, bem como o uso e a integração em sistemas internos do
+usuário, ainda que sua atividade empresarial seja lucrativa, desde que não haja
+exploração comercial da solução integrada perante terceiros. A cobrança pela
+criação de vídeos ou entrega de arquivos audiovisuais finalizados não
+converte essa utilização em exploração comercial.
+
+5. Exploração Comercial da Solução Integrada (Exige LCL)
+Exige a celebração prévia da Lumina Neveu Commercial License (LCL) a
+disponibilização a terceiros de produto ou serviço que utilize componentes
+abrangidos pelo Lumina Neveu (ou versões modificadas) como função integrada e
+seja objeto de remuneração direta ou economicamente vinculada à integração.
+Incluem-se venda, assinatura, cobrança por uso, créditos, API, hospedagem
+paga, revenda, white-label e acesso pago à funcionalidade integrada. Não
+configura exploração comercial, por si só, a fabricação ou venda de resultados
+audiovisuais finais.
+
+6. Distribuição, Avisos e Direitos de Terceiros
+Qualquer redistribuição deve acompanhar esta licença e os avisos aplicáveis
+em NOTICE. Modificações relevantes nos componentes abrangidos devem ser
+identificadas ao redistribuí-los. Esta licença não se estende automaticamente
+a componentes independentes de terceiros, não transfere titularidade do
+software e não concede direitos sobre nomes, marcas ou logotipos além do
+necessário para atribuição legítima (consulte TRADEMARK.md).
+
+7. Mudança de Modelo de Negócio
+O usuário que passar a oferecer uma integração sob modelo comercial deverá
+celebrar a LCL antes de iniciar a exploração comercial. Não há cobrança
+retroativa pelo uso legítimo ocorrido anteriormente sob a LNC. O simples
+acesso ao repositório não configura licença comercial implícita.
+
+8. Vigência, Descumprimento e Responsabilidade
+Esta autorização subsiste enquanto suas condições forem cumpridas. Em caso de
+violação relevante, o titular notificará o usuário para saneamento; não havendo
+regularização, a licença poderá ser suspensa ou rescindida, preservando-se os
+vídeos e resultados audiovisuais produzidos licitamente antes da rescisão.
+
+O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIAS
+EXPRESSAS OU IMPLÍCITAS, RESSALVADAS AS GARANTIAS E RESPONSABILIDADES
+INDERROGÁVEIS PREVISTAS EM LEI.

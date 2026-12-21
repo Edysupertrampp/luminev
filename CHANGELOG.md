@@ -2,6 +2,27 @@
 
 Todas as mudanças relevantes do **Lumina Neveu (`luminev`)** são registradas neste arquivo.
 
+## [1.3.2] — 2026-12-21
+### Adicionado
+- **Licenciamento Source Available (Licença Dupla):** adicionados `LICENSE` (Lumina Neveu Community License — LNC 1.0, gratuita para uso pessoal, interno e produção/venda de vídeos finais), `LICENSE-COMMERCIAL.md` (LCL para comercialização de soluções integradas), `NOTICE`, `THIRD_PARTY_LICENSES.md`, `CONTRIBUTING.md` e `TRADEMARK.md`, além de `"license": "SEE LICENSE IN LICENSE"` no `package.json`.
+- **Documentação atualizada:** `README.md`, `SKILL.md` e `.env.example` atualizados com `--dry-run`, `--force`, `brand-profile`, `--transcribe`, `--scene-threshold`, `BAR_*_LABEL`/`BAR_*_VALUE`, `npm test` e novas variáveis de ambiente.
+
+### Corrigido
+- `resolveFfmpegBin()` e `resolveFfprobeBin()` centralizados em `lib/resolve-deps.mjs` e usados em `bin/luminev.mjs` (`doctor`), `lib/voice-engine.mjs` e `lib/video-analyzer.mjs`.
+- `doctor` agora define `process.exitCode = 1` quando `!report.ok`.
+- Fallback `npx` em `lib/resolve-deps.mjs` passa a fixar versão configurável (`HYPERFRAMES_NPX_VERSION`, padrão `0.10.59`).
+
+## [1.3.1] — 2026-12-21
+### Corrigido
+- `parseNumericValue()` (`lib/template-engine.mjs`) agora interpreta corretamente valores monetários brasileiros e americanos (`R$ 1.500,00`, `750,00`, `$1,500.25`, `1.200`, `12,5%`).
+- `NUMERIC_PATTERN` (`lib/video-analyzer.mjs`) agora captura valores monetários completos (`R$ 1.500,00` em vez de `R$ 1`).
+- `setMemoryState()` (`lib/memory-engine.mjs`) restringe `fileName` ao diretório `notes/`, bloqueando *path traversal*.
+- `addTemplateToProject()` valida a existência de `<!-- LNV:SCENES -->` antes de gravar cena e `index.html`.
+- `backupIfExists()` cria backups timestampados não destrutivos quando `.bak` já existe.
+- `absorbBrandKit()` copia o novo `assets/theme.css` e atualiza `meta.json` quando o perfil usa tema diferente do projeto.
+- `suggestTheme()` normaliza acentos e compara palavras completas (`educação` → `swiss-editorial`).
+- `base-tokens.css` aplica `[data-layout-thirds="left|right"]` também em `.lnv-box`.
+
 ## [1.3.0] — 2026-12-21
 ### Adicionado
 - **Variantes autocontidas no `derive`:** cada proporção (`16:9`, `9:16`, `4:5`, `1:1` e `thirds`) passa a copiar `assets/` e reescrever todas as sub-composições em `variants/<ratio>/compositions/` com `data-width`, `data-height` e `data-aspect` corretos, além de gerar `hyperframes.json` e `meta.json` próprios. Suporte a `--force` (criando backup `<variante>.bak`).

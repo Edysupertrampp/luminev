@@ -10,7 +10,7 @@ import { loadThemesCatalog, suggestTheme, absorbBrandKit, saveBrandProfile, load
 import { analyzeFootage } from '../lib/video-analyzer.mjs';
 import { synthesizeVoice } from '../lib/voice-engine.mjs';
 import { loadTemplatesCatalog, checkSourcesList, initProject, addTemplateToProject, deriveRatio } from '../lib/template-engine.mjs';
-import { resolveHyperFramesCli, resolveGlobalSkillsDir, findPythonCmd } from '../lib/resolve-deps.mjs';
+import { resolveHyperFramesCli, resolveGlobalSkillsDir, findPythonCmd, resolveFfmpegBin, resolveFfprobeBin } from '../lib/resolve-deps.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -63,8 +63,8 @@ function checkCmd(cmd, args = ['--version']) {
 
 function runDoctor(asJson) {
   const nodeCheck = { name: 'Node.js', ok: Number(process.versions.node.split('.')[0]) >= 22, version: process.versions.node };
-  const ffmpeg = checkCmd('ffmpeg', ['-version']);
-  const ffprobe = checkCmd('ffprobe', ['-version']);
+  const ffmpeg = checkCmd(resolveFfmpegBin(), ['-version']);
+  const ffprobe = checkCmd(resolveFfprobeBin(), ['-version']);
   const hfCli = resolveHyperFramesCli({ allowNpx: true });
   let hf = { ok: false, out: hfCli.label };
   if (hfCli.mode !== 'none') {
@@ -102,6 +102,9 @@ function runDoctor(asJson) {
       console.log(`  ${icon} ${c.name}: ${c.detail}`);
     }
     console.log(`  Ambientes detectados: ${report.environmentsDetected.join(', ') || 'nenhum'}`);
+  }
+  if (!report.ok) {
+    process.exitCode = 1;
   }
 }
 

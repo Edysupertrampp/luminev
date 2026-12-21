@@ -49,6 +49,7 @@ test('memoria: upsert sem duplicatas e colisao de slug resolvida', () => {
 
     setMemoryState(a.file, 'suspended', tmp.dir);
     assert.equal(listMemoryNotes(tmp.dir).rules.find((r) => r.file === a.file).state, 'suspended');
+    assert.throws(() => setMemoryState('../preferences.json', 'revoked', tmp.dir), /invalido/i);
     assert.throws(() => addMemoryNote('x', { state: 'invalido', syncHyperframes: false }, tmp.dir), /Estado invalido/);
   } finally {
     tmp.cleanup();
@@ -80,6 +81,21 @@ test('portabilidade: nenhum caminho absoluto de maquina em bin/, lib/ e installe
     }
   }
   assert.deepEqual(offenders, []);
+});
+
+test('cli: doctor retorna codigo diferente de zero quando FFmpeg e invalido', () => {
+  const bad = runCli(['doctor', '--json'], {
+    env: { ...process.env, HYPERFRAMES_FFMPEG_PATH: 'ffmpeg-inexistente-lnv-check' }
+  });
+  assert.equal(bad.status, 1);
+  const report = JSON.parse(bad.stdout);
+  assert.equal(report.ok, false);
+});
+
+test('thirds CSS: base-tokens aplica largura 2/3 em .lnv-box', () => {
+  const css = readFileSync(join(REPO_ROOT, 'templates', 'themes', 'base-tokens.css'), 'utf8');
+  assert.match(css, /\[data-layout-thirds="right"\] \.lnv-box/);
+  assert.match(css, /\[data-layout-thirds="left"\] \.lnv-box/);
 });
 
 test('cli: list, help, dry-run e erros de validacao', () => {

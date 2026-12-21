@@ -11,7 +11,8 @@ import {
   listBrandProfiles,
   parseFontFile,
   buildFontFaces,
-  validateColor
+  validateColor,
+  suggestTheme
 } from '../lib/brand-engine.mjs';
 import { REPO_ROOT, makeTmp } from './helpers.mjs';
 
@@ -147,4 +148,33 @@ test('perfis de marca: salvar, listar, reaplicar e sobrescrever com --force', ()
     else process.env.LUMINEV_HOME = prevHome;
     tmp.cleanup();
   }
+});
+
+test('brand: troca theme.css e meta.json quando perfil usa outro tema', () => {
+  const tmp = makeTmp();
+  const prevHome = process.env.LUMINEV_HOME;
+  process.env.LUMINEV_HOME = join(tmp.dir, 'home');
+  try {
+    saveBrandProfile('Editorial', { theme: 'swiss-editorial', primary: '#C4502F' });
+    const proj = join(tmp.dir, 'p');
+    initProject(REPO_ROOT, proj, { theme: 'obsidian-liquid' });
+    const res = absorbBrandKit(REPO_ROOT, proj, { profile: 'editorial' });
+    assert.equal(res.themeBase, 'swiss-editorial');
+    assert.equal(res.themeCssUpdated, true);
+    const meta = JSON.parse(readFileSync(join(proj, 'meta.json'), 'utf8'));
+    assert.equal(meta.theme, 'swiss-editorial');
+    const css = readFileSync(join(proj, 'assets', 'theme.css'), 'utf8');
+    const expectedCss = readFileSync(join(REPO_ROOT, 'templates', 'themes', 'swiss-editorial.css'), 'utf8');
+    assert.equal(css, expectedCss);
+  } finally {
+    if (prevHome === undefined) delete process.env.LUMINEV_HOME;
+    else process.env.LUMINEV_HOME = prevHome;
+    tmp.cleanup();
+  }
+});
+
+test('suggest-theme: normaliza acentos e respeita palavras completas', () => {
+  assert.equal(suggestTheme(REPO_ROOT, 'vídeo sobre educação infantil').suggested.id, 'swiss-editorial');
+  assert.equal(suggestTheme(REPO_ROOT, 'anúncio de promoção para ecommerce').suggested.id, 'daylight-action');
+  assert.equal(suggestTheme(REPO_ROOT, 'relatório financeiro corporativo').suggested.id, 'clean-corporate');
 });

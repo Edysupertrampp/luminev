@@ -72,12 +72,16 @@
   gap: 20px;
 }
 
-[data-layout-thirds="right"] .lnv-thirds-stage {
+[data-layout-thirds="right"] .lnv-thirds-stage,
+[data-layout-thirds="right"] .lnv-box {
   width: 66.6667%;
   left: 0;
+  right: auto;
 }
 
-[data-layout-thirds="left"] .lnv-thirds-stage {
+[data-layout-thirds="left"] .lnv-thirds-stage,
+[data-layout-thirds="left"] .lnv-box {
   width: 66.6667%;
   left: 33.3333%;
+  right: auto;
 }

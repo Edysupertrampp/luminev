@@ -13,7 +13,10 @@ Raiz do kit: `{{LUMINEV_ROOT}}` (quando executado no repositorio local, use o di
    - **Video Pronto + Overlays:** siga `workflows/footage-overlays.md` (`analyze-video` -> `OVERLAY_PLAN.md` -> overlays `face-safe` -> legendas -> MP4).
 2. **Aplique o Protocolo de Tema & Marca (`rules/brand-fallback-protocol.md`):**
    - Sugira 1 dos 6 temas (`obsidian-liquid`, `swiss-editorial`, `warm-signature`, `daylight-action`, `clean-corporate`, `stage-pure`) e os templates indicados (`templates/motion/*` ou `templates/overlays/*`).
-   - Se o usuario enviar logo, cores, fontes ou prints, execute `brand` e entregue o `BRAND_REPORT.md` destacando exatamente o que veio da marca e o que usara fallback do tema sugerido.
+   - Se o usuario enviar logo, cores, fontes ou prints, execute `brand` (ou reaplique um perfil salvo com `--profile <nome>` / salve com `--save-profile <nome>` / `brand-profile save|list|show`) e entregue o `BRAND_REPORT.md` destacando exatamente o que veio da marca e o que usara fallback do tema sugerido.
+   - Em `chart-stage`, passe sempre `BAR_1_LABEL`/`BAR_1_VALUE`, `BAR_2_LABEL`/`BAR_2_VALUE`, `BAR_3_LABEL`/`BAR_3_VALUE` (aceita formato brasileiro como `R$ 1.500,00`, `12,5%` e inteiros).
+   - Em `init`, `derive` e `link-agent`, use `--dry-run` (quando disponivel) para previa segura e `--force` apenas quando autorizado (cria backups nao destrutivos `.bak`).
+   - Em `analyze-video`, use `--transcribe auto|faster-whisper|hyperframes|none`, `--language pt`, `--model small` e `--scene-threshold 0.3` para gerar `transcript.json`, `captions.srt` e `OVERLAY_PLAN.md`.
 3. **Adapte ao Modelo em Uso (`rules/model-profiles.md`):**
    - **Perfil A (Frontier):** pode escrever composicoes autorais + usar templates.
    - **Perfil B (Mid-Tier):** trabalhe sempre com `scene-brief` por cena + `add-template`.

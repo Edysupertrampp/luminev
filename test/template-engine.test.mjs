@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { initProject, addTemplateToProject, deriveRatio, escapeHtml } from '../lib/template-engine.mjs';
+import { initProject, addTemplateToProject, deriveRatio, escapeHtml, parseNumericValue } from '../lib/template-engine.mjs';
 import { REPO_ROOT, makeTmp } from './helpers.mjs';
 
 test('init: dry-run nao grava e protege sobrescrita sem --force', () => {
@@ -145,6 +145,58 @@ test('derive: gera variante autocontida com sub-composicoes redimensionadas', ()
     const thirds = deriveRatio(proj, 'thirds', { side: 'left' });
     assert.match(readFileSync(thirds.outPath, 'utf8'), /data-layout-thirds="left"/);
     assert.throws(() => deriveRatio(proj, '2:1'), /Proporcao invalida/);
+  } finally {
+    tmp.cleanup();
+  }
+});
+
+test('moeda BR/US: parseNumericValue e chart-stage calculam larguras corretas', () => {
+  assert.equal(parseNumericValue('R$ 1.500,00'), 1500);
+  assert.equal(parseNumericValue('R$ 750,00'), 750);
+  assert.equal(parseNumericValue('R$ 500,00'), 500);
+  assert.equal(parseNumericValue('1.234.567,89'), 1234567.89);
+  assert.equal(parseNumericValue('$1,500.25'), 1500.25);
+  assert.equal(parseNumericValue('12,5%'), 12.5);
+  assert.equal(parseNumericValue('1.200'), 1200);
+  assert.equal(parseNumericValue('3.4x'), 3.4);
+
+  const tmp = makeTmp();
+  try {
+    const proj = join(tmp.dir, 'p');
+    initProject(REPO_ROOT, proj);
+    const res = addTemplateToProject(REPO_ROOT, proj, {
+      templateId: 'chart-stage',
+      vars: {
+        BAR_1_LABEL: 'Plano A', BAR_1_VALUE: 'R$ 1.500,00',
+        BAR_2_LABEL: 'Plano B', BAR_2_VALUE: 'R$ 750,00',
+        BAR_3_LABEL: 'Plano C', BAR_3_VALUE: 'R$ 500,00'
+      }
+    });
+    const html = readFileSync(join(proj, res.sceneFile), 'utf8');
+    assert.ok(html.includes('width:100%;'));
+    assert.ok(html.includes('width:50%;'));
+    assert.ok(html.includes('width:33.3%;'));
+  } finally {
+    tmp.cleanup();
+  }
+});
+
+test('seguranca: marcador ausente falha sem criar cena orfa e backups nao se sobrescrevem', () => {
+  const tmp = makeTmp();
+  try {
+    const proj = join(tmp.dir, 'p');
+    initProject(REPO_ROOT, proj, { ratio: '9:16' });
+    initProject(REPO_ROOT, proj, { ratio: '4:5', force: true });
+    const forced2 = initProject(REPO_ROOT, proj, { ratio: '16:9', force: true });
+    const indexBak2 = forced2.backups.find((b) => b.includes('index.html.bak.'));
+    assert.ok(indexBak2 && existsSync(indexBak2), 'segundo --force deve criar backup timestampado');
+    assert.match(readFileSync(join(proj, 'index.html.bak'), 'utf8'), /data-aspect="9:16"/);
+    assert.match(readFileSync(indexBak2, 'utf8'), /data-aspect="4:5"/);
+
+    const noMarker = join(proj, 'index.html');
+    writeFileSync(noMarker, readFileSync(noMarker, 'utf8').replace('<!-- LNV:SCENES -->', ''), 'utf8');
+    assert.throws(() => addTemplateToProject(REPO_ROOT, proj, { templateId: 'hero-hook' }), /LNV:SCENES/);
+    assert.equal(existsSync(join(proj, 'compositions', 'scene1-hero-hook.html')), false);
   } finally {
     tmp.cleanup();
   }

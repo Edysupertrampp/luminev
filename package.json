@@ -1,6 +1,7 @@
 {
   "name": "luminev",
-  "version": "1.3.0",
+  "version": "1.3.2",
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Kit universal multi-modelo para criacao de motion graphics e animacoes sincronizadas em videos prontos sobre HyperFrames.",
   "type": "module",
   "engines": {

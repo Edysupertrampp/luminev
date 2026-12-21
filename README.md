@@ -85,7 +85,7 @@ Todas se adaptam automaticamente entre `9:16` (Reels/TikTok/Shorts), `4:5` (Feed
 | `maturity-ladder` | Escada de evolução em níveis (1 → 2 → 3) |
 | `orbital-hub` | Conceito central conectado a canais ou satélites |
 | `kpi-metrics` | Número grande ou resultado em destaque |
-| `chart-stage` | Gráfico de barras animado com valores reais |
+| `chart-stage` | Gráfico de barras animado com valores reais (`BAR_*_LABEL` / `BAR_*_VALUE`, inclusive formato `R$ 1.500,00`) |
 | `timeline` | Linha do tempo cronológica por marcos ou dias |
 | `bento-grid` | Grade moderna com 4 pilares ou benefícios |
 | `terminal-typing` | Simulação de comando ou prompt sendo digitado |
@@ -127,10 +127,27 @@ Para uso direto no terminal ou automações (`bin/luminev.mjs`):
 ```bash
 node bin/luminev.mjs doctor
 node bin/luminev.mjs list
-node bin/luminev.mjs init <pasta> --type motion --ratio 9:16 --theme obsidian-liquid
-node bin/luminev.mjs brand <pasta> --logo ./logo.png --primary "#E0602E"
-node bin/luminev.mjs add-template <pasta> --template hero-hook
-node bin/luminev.mjs analyze-video <video.mp4> --out <pasta>/references
+node bin/luminev.mjs suggest-theme "vídeo sobre educação"
+node bin/luminev.mjs init <pasta> --type motion --ratio 9:16 --theme obsidian-liquid [--dry-run] [--force]
+node bin/luminev.mjs brand <pasta> --logo ./logo.png --primary "#E0602E" [--profile <nome>] [--save-profile <nome>]
+node bin/luminev.mjs brand-profile <save|list|show> [nome]
+node bin/luminev.mjs add-template <pasta> --template hero-hook [--vars '<json>'] [--start 0] [--duration 4.5]
+node bin/luminev.mjs analyze-video <video.mp4> --out <pasta>/references [--transcribe auto|faster-whisper|hyperframes|none] [--language pt] [--model small] [--scene-threshold 0.3]
 node bin/luminev.mjs voice "Seu roteiro aqui" --out <pasta>/assets/voz.mp3
-node bin/luminev.mjs derive <pasta> --ratio 4:5
+node bin/luminev.mjs derive <pasta> --ratio 4:5|16:9|1:1|thirds [--side right|left] [--force]
+node bin/luminev.mjs link-agent [--target <pasta>] [--global-dir <pasta>] [--dry-run] [--force]
+npm test
 ```
+
+Consulte [`.env.example`](./.env.example) para configurar caminhos opcionais (`HYPERFRAMES_FFMPEG_PATH`, `HYPERFRAMES_FFPROBE_PATH`, `HYPERFRAMES_CLI`, `HYPERFRAMES_SKILLS_DIR`, `HYPERFRAMES_NPX_VERSION`, `LUMINEV_SKILLS_DIR`, `LUMINEV_HOME`, `LUMINEV_MEMORY_DIR`, `LUMINEV_WHISPER_MODEL`, `LUMINEV_PYTHON`).
+
+---
+
+## Licença (Source Available — Licença Dupla)
+
+O **Lumina Neveu** utiliza licenciamento duplo (**Source Available**, não Open Source OSI):
+
+- **Gratuita — [Lumina Neveu Community License (LNC)](./LICENSE):** uso pessoal, educacional, interno por empresas/agências e **produção, monetização e venda de vídeos finais** para clientes, sem cobrança de royalties.
+- **Comercial — [Lumina Neveu Commercial License (LCL)](./LICENSE-COMMERCIAL.md):** obrigatória apenas para quem comercializar **produtos, SaaS, APIs, plugins, revenda ou soluções white-label** que integrem o Lumina Neveu.
+
+Componentes de terceiros (como HyperFrames sob Apache 2.0) mantêm suas próprias licenças — veja [`THIRD_PARTY_LICENSES.md`](./THIRD_PARTY_LICENSES.md) e [`NOTICE`](./NOTICE).

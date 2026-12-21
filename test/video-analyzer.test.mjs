@@ -91,6 +91,20 @@ test('analyze-video: detecta corte real e pausas com FFmpeg', { skip: !HAS_FFMPE
   }
 });
 
+test('sugestoes: captura valor monetario brasileiro completo', () => {
+  const entries = buildOverlaySuggestions({
+    durationSeconds: 15,
+    orientation: 'vertical',
+    segments: [
+      { start: 0.2, end: 2.5, text: 'Bem-vindo ao canal.' },
+      { start: 3, end: 6, text: 'O investimento foi de R$ 1.500,00 no primeiro mes.' }
+    ]
+  });
+  const pop = entries.find((e) => e.template === 'stat-pop-callout');
+  assert.ok(pop, 'deveria sugerir stat-pop-callout');
+  assert.equal(pop.vars.STAT, 'R$ 1.500,00');
+});
+
 test('analyze-video: erros claros para arquivo e limiar invalidos', { skip: !HAS_FFMPEG && 'ffmpeg ausente' }, () => {
   const tmp = makeTmp();
   try {
