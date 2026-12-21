@@ -49,12 +49,14 @@
     [data-aspect="4:5"] .lnv-axis {
       flex-direction: column !important;
     }
+    .lnv-brand-logo { display:block; height:72px; width:auto; max-width:42%; object-fit:contain; align-self:flex-start; }
     .cta-pill { display:inline-block; align-self:flex-start; padding:18px 34px; border-radius:999px; font-size:28px; font-weight:800; background:var(--lnv-primary, #E0B462); color:var(--lnv-primary-contrast, #050607); }
   </style>
 
   <div id="root" data-composition-id="{{COMP_ID}}" data-width="{{WIDTH}}" data-height="{{HEIGHT}}" data-aspect="{{ASPECT}}">
     <div id="{{COMP_ID}}-clip" class="clip" data-start="0" data-duration="{{DURATION}}" style="position:absolute;inset:0;">
       <div class="lnv-box">
+        <!-- LNV:LOGO -->{{LOGO_BLOCK}}<!-- /LNV:LOGO -->
         <div id="cta-kicker" class="lnv-kicker">{{KICKER}}</div>
         <h2 id="cta-title" class="lnv-h1">{{TITLE}}</h2>
         <p id="cta-sub" class="lnv-sub">{{SUBTITLE}}</p>
@@ -70,6 +72,8 @@
     tl.fromTo("#cta-title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.15);
     tl.fromTo("#cta-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 0.35);
     tl.fromTo("#cta-btn", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 0.6);
+    const ctaLogo = document.getElementById("{{COMP_ID}}-logo");
+    if (ctaLogo) tl.fromTo(ctaLogo, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0);
     window.__timelines = window.__timelines || {};
     window.__timelines["{{COMP_ID}}"] = tl;
   </script>

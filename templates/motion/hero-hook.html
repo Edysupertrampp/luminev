@@ -50,6 +50,7 @@
       flex-direction: column !important;
     }
     .hh-glow { position:absolute; width:560px; height:560px; border-radius:50%; background:radial-gradient(circle, var(--lnv-primary, #E0B462) 0%, transparent 70%); opacity:0.18; right:-120px; top:-120px; pointer-events:none; }
+    .lnv-brand-logo { display:block; height:72px; width:auto; max-width:42%; object-fit:contain; align-self:flex-start; }
     .hh-bar { width:140px; height:6px; border-radius:99px; background:var(--lnv-primary, #E0B462); transform-origin:left center; }
   </style>
 
@@ -57,6 +58,7 @@
     <div id="{{COMP_ID}}-clip" class="clip" data-start="0" data-duration="{{DURATION}}" style="position:absolute;inset:0;">
       <div class="hh-glow" data-layout-ignore></div>
       <div class="lnv-box">
+        <!-- LNV:LOGO -->{{LOGO_BLOCK}}<!-- /LNV:LOGO -->
         <div id="hh-kicker" class="lnv-kicker">{{KICKER}}</div>
         <h1 id="hh-title" class="lnv-h1">{{TITLE}}</h1>
         <div id="hh-bar" class="hh-bar"></div>
@@ -73,6 +75,8 @@
     tl.fromTo("#hh-bar", { scaleX: 0.25 }, { scaleX: 1, duration: Math.max(1, dur - 0.3), ease: "power1.inOut" }, 0.1);
     tl.fromTo("#hh-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.25);
     tl.to(".hh-glow", { x: -45, y: 35, duration: Math.max(1, dur - 0.2), ease: "sine.inOut" }, 0.1);
+    const hhLogo = document.getElementById("{{COMP_ID}}-logo");
+    if (hhLogo) tl.fromTo(hhLogo, { opacity: 0.85, y: 6 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0);
     window.__timelines = window.__timelines || {};
     window.__timelines["{{COMP_ID}}"] = tl;
   </script>

@@ -88,9 +88,12 @@
       "vars": {
         "KICKER": "DADOS REAIS",
         "TITLE": "Crescimento por trimestre",
-        "BAR_1": "Q1 · 35%",
-        "BAR_2": "Q2 · 62%",
-        "BAR_3": "Q3 · 94%"
+        "BAR_1_LABEL": "Q1",
+        "BAR_1_VALUE": "35%",
+        "BAR_2_LABEL": "Q2",
+        "BAR_2_VALUE": "62%",
+        "BAR_3_LABEL": "Q3",
+        "BAR_3_VALUE": "94%"
       }
     },
     {

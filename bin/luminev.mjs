@@ -1,15 +1,16 @@
 #!/usr/bin/env node
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 import { detectEnvironments, syncEnvironmentFiles } from '../lib/detector.mjs';
 import { addMemoryNote, setMemoryState, listMemoryNotes } from '../lib/memory-engine.mjs';
-import { loadThemesCatalog, suggestTheme, absorbBrandKit } from '../lib/brand-engine.mjs';
+import { loadThemesCatalog, suggestTheme, absorbBrandKit, saveBrandProfile, loadBrandProfile, listBrandProfiles } from '../lib/brand-engine.mjs';
 import { analyzeFootage } from '../lib/video-analyzer.mjs';
 import { synthesizeVoice } from '../lib/voice-engine.mjs';
 import { loadTemplatesCatalog, checkSourcesList, initProject, addTemplateToProject, deriveRatio } from '../lib/template-engine.mjs';
+import { resolveHyperFramesCli, resolveGlobalSkillsDir, findPythonCmd } from '../lib/resolve-deps.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -64,19 +65,17 @@ function runDoctor(asJson) {
   const nodeCheck = { name: 'Node.js', ok: Number(process.versions.node.split('.')[0]) >= 22, version: process.versions.node };
   const ffmpeg = checkCmd('ffmpeg', ['-version']);
   const ffprobe = checkCmd('ffprobe', ['-version']);
-  const hfCliPath = 'F:/Antigravity/skills/hyperframes/scripts/plugin-cli.mjs';
-  let hf = { ok: false, out: 'CLI global nao encontrada em F:/Antigravity/skills' };
-  if (existsSync(hfCliPath)) {
-    const res = spawnSync('node', [hfCliPath, '--version'], { encoding: 'utf8', stdio: 'pipe' });
-    hf = { ok: res.status === 0, out: (res.stdout || '').trim() };
-  } else {
-    hf = checkCmd('npx', ['-y', 'hyperframes', '--version']);
+  const hfCli = resolveHyperFramesCli({ allowNpx: true });
+  let hf = { ok: false, out: hfCli.label };
+  if (hfCli.mode !== 'none') {
+    const res = spawnSync(hfCli.cmd, [...hfCli.baseArgs, '--version'], { encoding: 'utf8', stdio: 'pipe' });
+    hf = {
+      ok: res.status === 0,
+      out: res.status === 0 ? `${(res.stdout || '').trim()} (${hfCli.label})` : `falha em ${hfCli.label}`
+    };
   }
 
-  let pyCmd = null;
-  for (const c of ['python', 'python3', 'py']) {
-    if (checkCmd(c, ['--version']).ok) { pyCmd = c; break; }
-  }
+  const pyCmd = findPythonCmd();
   const edgeTts = pyCmd ? checkCmd(pyCmd, ['-m', 'edge_tts', '--version']) : { ok: false, out: 'Python ausente' };
   const fasterWhisper = pyCmd ? checkCmd(pyCmd, ['-c', 'import faster_whisper; print("ok")']) : { ok: false, out: 'Python ausente' };
 
@@ -117,14 +116,15 @@ Comandos:
   doctor                          Verifica Node, FFmpeg, HyperFrames, Voz e ASR
   list                            Lista os 6 temas, 20 templates e 53 skills
   suggest-theme "<texto>"         Sugere o melhor tema para o briefing
-  init <dir>                      Cria projeto (--type motion|footage --ratio 9:16|4:5|16:9|1:1 --theme <id>)
-  brand <dir>                     Absorve Brand Kit (--logo --primary --bg --surface --text --accent --fonts-dir --theme)
+  init <dir>                      Cria projeto (--type motion|footage --ratio 9:16|4:5|16:9|1:1 --theme <id> --force --dry-run)
+  brand <dir>                     Absorve Brand Kit (--logo --primary --bg --surface --text --accent --fonts-dir --theme --profile <nome> --save-profile <nome>)
+  brand-profile <save|list|show>  Perfis de marca reutilizaveis (save <nome> --logo --primary ... | list | show <nome>)
   check-sources <p1> [p2...]      Valida existencia real de arquivos antes de produzir
-  add-template <dir>              Injeta template (--template <id> --vars '<json>' --duration <s>)
-  analyze-video <mp4>             Analisa video pronto (--out <dir>) gerando footage-analysis.json e OVERLAY_PLAN.md
+  add-template <dir>              Injeta template (--template <id> --vars '<json>' --duration <s> --start <s>)
+  analyze-video <mp4>             Analisa video pronto (--out <dir> --transcribe auto|faster-whisper|hyperframes|none --language pt --model small --scene-threshold 0.3)
   voice <texto-ou-arquivo>        Sintetiza voz normalizada a -16 LUFS (--out <mp3> --voice <nome>)
-  derive <dir>                    Gera variante multi-formato (--ratio 9:16|4:5|16:9|1:1|thirds --side right|left)
-  link-agent                      Sincroniza AGENTS.md / SKILL.md / regras (--target <dir> --global-dir <dir>)
+  derive <dir>                    Gera variante autocontida (--ratio 9:16|4:5|16:9|1:1|thirds --side right|left --force)
+  link-agent                      Sincroniza AGENTS.md / SKILL.md / regras (--target <dir> --global-dir <dir> --force --dry-run)
   memory <add|list|state>         Gerencia memoria local de preferencias
 `);
 }
@@ -172,7 +172,9 @@ async function main() {
         type: flags.type || 'motion',
         ratio: flags.ratio || '9:16',
         theme: flags.theme || 'obsidian-liquid',
-        mode: flags.mode || 'expresso'
+        mode: flags.mode || 'expresso',
+        force: Boolean(flags.force),
+        dryRun: Boolean(flags['dry-run'])
       });
       printOut(res, asJson);
       break;
@@ -182,7 +184,7 @@ async function main() {
       const target = positional[1];
       if (!target) throw new Error('Informe o diretorio do projeto: brand <dir>');
       const res = absorbBrandKit(REPO_ROOT, resolve(target), {
-        themeId: flags.theme || 'obsidian-liquid',
+        themeId: flags.theme || null,
         logo: flags.logo ? resolve(flags.logo) : null,
         primary: flags.primary || null,
         bg: flags.bg || null,
@@ -190,9 +192,38 @@ async function main() {
         text: flags.text || null,
         accent: flags.accent || null,
         fontsDir: flags['fonts-dir'] ? resolve(flags['fonts-dir']) : null,
-        brandName: flags.name || 'Marca do Usuario'
+        brandName: flags.name || null,
+        profile: flags.profile || null,
+        saveProfile: flags['save-profile'] || null
       });
       printOut(res, asJson);
+      break;
+    }
+
+    case 'brand-profile': {
+      const sub = positional[1];
+      if (sub === 'save') {
+        const name = positional[2];
+        if (!name) throw new Error('Uso: brand-profile save <nome> [--logo --primary --bg --surface --text --accent --fonts-dir --theme --force]');
+        printOut(saveBrandProfile(name, {
+          logo: flags.logo ? resolve(flags.logo) : null,
+          fontsDir: flags['fonts-dir'] ? resolve(flags['fonts-dir']) : null,
+          theme: flags.theme || null,
+          brandName: flags.name || name,
+          primary: flags.primary || null,
+          bg: flags.bg || null,
+          surface: flags.surface || null,
+          text: flags.text || null,
+          accent: flags.accent || null,
+          force: Boolean(flags.force)
+        }), asJson);
+      } else if (sub === 'show') {
+        const name = positional[2];
+        if (!name) throw new Error('Uso: brand-profile show <nome>');
+        printOut(loadBrandProfile(name), asJson);
+      } else {
+        printOut(listBrandProfiles(), asJson);
+      }
       break;
     }
 
@@ -210,7 +241,7 @@ async function main() {
       const res = addTemplateToProject(REPO_ROOT, resolve(target), {
         templateId: flags.template,
         vars,
-        duration: flags.duration ? Number(flags.duration) : null,
+        duration: flags.duration !== undefined ? Number(flags.duration) : null,
         start: flags.start !== undefined ? Number(flags.start) : null
       });
       printOut(res, asJson);
@@ -221,7 +252,12 @@ async function main() {
       const video = positional[1];
       if (!video) throw new Error('Uso: analyze-video <video.mp4> --out <dir>');
       const outDir = resolve(flags.out || join(dirname(resolve(video)), 'analysis'));
-      printOut(analyzeFootage(resolve(video), outDir), asJson);
+      printOut(analyzeFootage(resolve(video), outDir, {
+        transcribe: flags.transcribe || 'auto',
+        language: flags.language || 'pt',
+        model: flags.model || undefined,
+        sceneThreshold: flags['scene-threshold'] !== undefined ? Number(flags['scene-threshold']) : 0.3
+      }), asJson);
       break;
     }
 
@@ -239,15 +275,19 @@ async function main() {
     case 'derive': {
       const target = positional[1];
       if (!target || !flags.ratio) throw new Error('Uso: derive <dir> --ratio 9:16|4:5|16:9|1:1|thirds');
-      printOut(deriveRatio(resolve(target), flags.ratio, { side: flags.side || 'right' }), asJson);
+      printOut(deriveRatio(resolve(target), flags.ratio, { side: flags.side || 'right', force: Boolean(flags.force) }), asJson);
       break;
     }
 
     case 'link-agent': {
       const target = resolve(flags.target || REPO_ROOT);
-      const globalDir = flags['global-dir'] ? resolve(flags['global-dir']) : (existsSync('F:/Antigravity/skills') ? 'F:/Antigravity/skills' : null);
-      const written = syncEnvironmentFiles(REPO_ROOT, target, { globalSkillsDir: globalDir });
-      printOut({ ok: true, written }, asJson);
+      const globalDir = resolveGlobalSkillsDir(flags['global-dir'] || null);
+      const result = syncEnvironmentFiles(REPO_ROOT, target, {
+        globalSkillsDir: globalDir,
+        force: Boolean(flags.force),
+        dryRun: Boolean(flags['dry-run'])
+      });
+      printOut({ ok: true, ...result }, asJson);
       break;
     }
 
